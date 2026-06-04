@@ -1,13 +1,19 @@
 import Providers from "@/components/Providers";
-import Navbar from "@/components/Navbar";
+import Sidebar from "@/components/Sidebar";
+import MobileNav from "@/components/MobileNav";
 
 export default function ProtectedLayout({ children }: { children: React.ReactNode }) {
   return (
     <Providers>
-      <Navbar />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {children}
-      </main>
+      <div className="flex min-h-screen bg-slate-50">
+        <Sidebar />
+        <div className="flex-1 flex flex-col min-w-0">
+          <MobileNav />
+          <main className="flex-1 p-6 lg:p-8 max-w-6xl w-full mx-auto">
+            {children}
+          </main>
+        </div>
+      </div>
     </Providers>
   );
 }
