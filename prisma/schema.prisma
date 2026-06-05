@@ -20,8 +20,24 @@ model User {
   sessions      Session[]
   auditLogs     AuditLog[]
   consentRecord ConsentRecord?
+  mfaChallenges MfaChallenge[]
 
   @@map("users")
+}
+
+model MfaChallenge {
+  id        String   @id @default(cuid())
+  userId    String
+  codeHash  String
+  expiresAt DateTime
+  consumed  Boolean  @default(false)
+  attempts  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, consumed])
+  @@map("mfa_challenges")
 }
 
 model Session {

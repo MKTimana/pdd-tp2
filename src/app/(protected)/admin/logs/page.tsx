@@ -22,6 +22,9 @@ const actionMeta: Record<string, { label: string; dot: string; badge: string }> 
   DATA_VIEW: { label: "Dados consultados", dot: "bg-amber-500", badge: "bg-amber-100 text-amber-700" },
   DATA_EDIT: { label: "Dados editados", dot: "bg-orange-500", badge: "bg-orange-100 text-orange-700" },
   ACCOUNT_CREATED: { label: "Conta criada", dot: "bg-violet-500", badge: "bg-violet-100 text-violet-700" },
+  MFA_ISSUED: { label: "Código MFA emitido", dot: "bg-indigo-500", badge: "bg-indigo-100 text-indigo-700" },
+  MFA_SUCCESS: { label: "MFA verificado", dot: "bg-green-500", badge: "bg-green-100 text-green-700" },
+  MFA_FAILED: { label: "MFA falhado", dot: "bg-red-500", badge: "bg-red-100 text-red-700" },
   USER_CREATED: { label: "Utilizador criado", dot: "bg-violet-500", badge: "bg-violet-100 text-violet-700" },
   USER_DELETED: { label: "Utilizador eliminado", dot: "bg-red-500", badge: "bg-red-100 text-red-700" },
 };

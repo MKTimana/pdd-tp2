@@ -11,7 +11,10 @@ export type AuditAction =
   | "ACCOUNT_CREATED"
   | "PASSWORD_CHANGED"
   | "USER_CREATED"
-  | "USER_DELETED";
+  | "USER_DELETED"
+  | "MFA_ISSUED"
+  | "MFA_SUCCESS"
+  | "MFA_FAILED";
 
 export async function logAudit({
   userId,
